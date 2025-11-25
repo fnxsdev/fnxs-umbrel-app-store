@@ -1,0 +1,11 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: {{id}}_server_1
+      APP_PORT: {{port}}
+  server:
+    image: getumbrel/community-app-store-hello-world:latest
+    user: "1000:1000"
+    init: true
