@@ -1,0 +1,34 @@
+version: "3.7"
+
+services:
+
+  app_proxy:
+    environment:
+      # The format here is: <app-id>_<docker-service-name>_1
+      APP_HOST: fnxs-languagetool_languagetool_1
+      APP_PORT: 8081
+    
+  languagetool:
+    image: meyay/languagetool:latest
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:exec
+    cap_drop:
+      - ALL
+    cap_add:
+      - CAP_CHOWN
+      - CAP_DAC_OVERRIDE
+      - CAP_SETUID
+      - CAP_SETGID
+    security_opt:
+      - no-new-privileges
+    expose:
+      - 8081
+    environment:
+      download_ngrams_for_langs: "en,de"
+      MAP_UID: 783
+      MAP_GID: 783
+    volumes:
+      - ${APP_DATA_DIR}/data/ngrams:/ngrams
+      - ${APP_DATA_DIR}/data/fasttext:/fasttext

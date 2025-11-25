@@ -1,0 +1,271 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Umbrel App Manifest",
+  "description": "Schema for defining an application manifest for the Umbrel platform",
+  "type": "object",
+  "properties": {
+    "manifestVersion": {
+      "type": "string",
+      "description": "The version of the manifest schema being used.  Must be a valid semantic version.",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(? :-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(? :0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "examples": ["1.0.0", "1.1.0", "2.0.0-beta.1"]
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the app.  Should be lowercase, alphanumeric, and may include hyphens.",
+      "pattern": "^[a-z0-9-]+$",
+      "examples": ["bitcoin", "lightning-node", "home-assistant"]
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "If true, the app will not be available for installation.",
+      "default": false
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable display name of the application.",
+      "minLength": 1,
+      "maxLength": 50,
+      "examples": ["Bitcoin Node", "Lightning Network", "Home Assistant"]
+    },
+    "tagline": {
+      "type": "string",
+      "description": "A short, catchy description of the app (typically displayed in app listings).",
+      "minLength": 1,
+      "maxLength": 100,
+      "examples": ["Run your own Bitcoin node", "Self-hosted home automation"]
+    },
+    "icon": {
+      "type": "string",
+      "description": "Path or URL to the app's icon image.",
+      "examples": ["icon.svg", "icon.png", "https://example.com/icon.png"]
+    },
+    "category": {
+      "type": "string",
+      "description": "The category under which the app should be listed.",
+      "enum": [
+        "bitcoin",
+        "lightning",
+        "finance",
+        "media",
+        "networking",
+        "social",
+        "automation",
+        "developer",
+        "files",
+        "security"
+      ],
+      "examples": ["bitcoin", "media", "automation"]
+    },
+    "version": {
+      "type": "string",
+      "description": "The current version of the app being distributed.",
+      "examples": ["1.0.0", "25.0", "2024.1.0"]
+    },
+    "port": {
+      "type": "integer",
+      "description": "The primary port the app uses for its web interface or main service.",
+      "minimum": 1,
+      "maximum": 65535,
+      "examples": [8080, 3000, 80]
+    },
+    "description": {
+      "type": "string",
+      "description": "Full description of the app, its features, and use cases.  Supports markdown formatting.",
+      "minLength": 10,
+      "examples": ["A full Bitcoin node implementation that allows you to verify your own transactions and support the network. "]
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "description": "The official website or homepage of the application.",
+      "examples": ["https://bitcoin.org", "https://home-assistant.io"]
+    },
+    "developer": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "integer" }
+      ],
+      "description": "The name or identifier of the app's developer or development team.",
+      "examples": ["Bitcoin Core Team", "Open Source Community", 12345]
+    },
+    "submitter": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "integer" }
+      ],
+      "description": "The name or identifier of the person who submitted the app to the Umbrel app store.",
+      "examples": ["umbrel", "community-member", 67890]
+    },
+    "submission": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to the original submission (e.g., pull request or issue) for this app.",
+      "examples": ["https://github.com/getumbrel/umbrel-apps/pull/123"]
+    },
+    "repo": {
+      "oneOf": [
+        { 
+          "type": "string", 
+          "format": "uri",
+          "description": "URL to the app's source code repository"
+        },
+        { 
+          "type": "string", 
+          "maxLength": 0,
+          "description": "Empty string if no repository is available"
+        }
+      ],
+      "description": "URL to the app's source code repository, or empty string if not available.",
+      "examples": ["https://github.com/bitcoin/bitcoin", "https://gitlab.com/project/repo", ""]
+    },
+    "support": {
+      "type": "string",
+      "description": "URL or contact information for getting support with the app.",
+      "examples": ["https://github.com/org/repo/issues", "https://discord. gg/invite", "support@example.com"]
+    },
+    "gallery": {
+      "type": "array",
+      "description": "List of screenshot or preview image paths/URLs to display in the app store.",
+      "items": {
+        "type": "string",
+        "description": "Path or URL to a gallery image"
+      },
+      "minItems": 1,
+      "examples": [
+        ["1. jpg", "2. jpg", "3. jpg"],
+        ["screenshots/dashboard.png", "screenshots/settings.png"]
+      ]
+    },
+    "releaseNotes": {
+      "type": "string",
+      "description": "Release notes for the current version, describing what's new or changed.  Supports markdown.",
+      "examples": ["### What's New\n- Added dark mode\n- Fixed login bug\n- Improved performance"]
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "List of app IDs that must be installed for this app to function.",
+      "items": {
+        "type": "string",
+        "description": "App ID of a required dependency"
+      },
+      "uniqueItems": true,
+      "examples": [
+        ["bitcoin"],
+        ["bitcoin", "lightning"]
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "description": "List of special permissions the app requires (e.g., access to other apps' data).",
+      "items": {
+        "type": "string",
+        "description": "Permission identifier"
+      },
+      "uniqueItems": true,
+      "examples": [
+        ["bitcoin:read", "lightning:write"],
+        ["network:host"]
+      ]
+    },
+    "path": {
+      "type": "string",
+      "description": "Custom URL path for accessing the app's web interface (if different from root).",
+      "pattern": "^/.*$",
+      "examples": ["/admin", "/dashboard", "/ui"]
+    },
+    "defaultUsername": {
+      "type": "string",
+      "description": "Default username for initial login to the app.",
+      "examples": ["admin", "umbrel", "user"]
+    },
+    "defaultPassword": {
+      "type": "string",
+      "description": "Default password for initial login.  Users should be prompted to change this.",
+      "examples": ["password", "admin123"]
+    },
+    "deterministicPassword": {
+      "type": "boolean",
+      "description": "If true, the app generates a deterministic password based on the Umbrel seed.",
+      "default": false
+    },
+    "optimizedForUmbrelHome": {
+      "type": "boolean",
+      "description": "If true, indicates the app has been optimized for Umbrel Home hardware.",
+      "default": false
+    },
+    "torOnly": {
+      "type": "boolean",
+      "description": "If true, the app should only be accessible over the Tor network.",
+      "default": false
+    },
+    "installSize": {
+      "type": "integer",
+      "description": "Estimated installation size in bytes.  Helps users understand storage requirements.",
+      "minimum": 0,
+      "examples": [104857600, 536870912, 1073741824]
+    },
+    "widgets": {
+      "type": "array",
+      "description": "List of widget configurations for displaying app data on the Umbrel dashboard.",
+      "items": {
+        "type": "object",
+        "description": "Widget configuration object"
+      },
+      "examples": [
+        [
+          {
+            "id": "stats",
+            "type": "stat",
+            "title": "Node Status",
+            "endpoint": "/api/status"
+          }
+        ]
+      ]
+    },
+    "defaultShell": {
+      "type": "string",
+      "description": "The default shell to use when opening a terminal session in the app's container.",
+      "examples": ["/bin/bash", "/bin/sh", "/bin/zsh"]
+    },
+    "implements": {
+      "type": "array",
+      "description": "List of interface or capability identifiers that this app provides.",
+      "items": {
+        "type": "string",
+        "description": "Interface or capability identifier"
+      },
+      "uniqueItems": true,
+      "examples": [
+        ["bitcoin-rpc", "electrum-server"],
+        ["lightning-node"]
+      ]
+    },
+    "backupIgnore": {
+      "type": "array",
+      "description": "List of file or directory paths to exclude from backups (relative to app data directory).",
+      "items": {
+        "type": "string",
+        "description": "Path pattern to ignore during backup"
+      },
+      "examples": [
+        ["cache/", "*. log", "temp/"],
+        ["data/chainstate/", "data/blocks/"]
+      ]
+    }
+  },
+  "required": [
+    "manifestVersion",
+    "id",
+    "name",
+    "tagline",
+    "category",
+    "version",
+    "port",
+    "description",
+    "website",
+    "support",
+    "gallery"
+  ],
+  "additionalProperties": false
+}

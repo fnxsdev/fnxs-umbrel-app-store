@@ -1,0 +1,44 @@
+$schema: "../schemas/app-manifest.schema.json"
+manifestVersion: 1
+id: fnxs-languagetool
+name: LanguageTool
+tagline: Open source grammar, style, and spell checker
+icon: https://raw.githubusercontent.com/languagetool-org/languagetool/master/languagetool-standalone/src/main/resources/org/languagetool/resource/icon.svg
+category: Development
+version: "6.4"
+port: 8010
+description: >-
+  LanguageTool is a multilingual grammar, style, and spell checker that helps you write better.  
+  It supports more than 30 languages and can detect many errors that a simple spell checker cannot. 
+
+
+  Features include:
+
+  - Grammar checking for over 30 languages
+
+  - Style and punctuation suggestions
+
+  - Works offline - your text never leaves your server
+
+  - API compatible with browser extensions and integrations
+
+  - Self-hosted alternative to cloud grammar checkers
+
+
+  LanguageTool can be integrated with many applications including LibreOffice, Firefox, Chrome, 
+  Google Docs, Microsoft Word, and more. Run your own private instance for complete privacy and control. 
+developer: LanguageTool
+website: https://languagetool.org
+submitter: fnxsdev
+submission: https://github.com/getumbrel/umbrel-community-app-store
+repo: https://github.com/languagetool-org/languagetool
+support: https://github.com/languagetool-org/languagetool/issues
+gallery:
+  - https://languagetool.org/images/screenshots/screenshot-editor-en.png
+  - https://languagetool.org/images/screenshots/screenshot-browser-en.png
+releaseNotes: >-
+  LanguageTool grammar, style, and spell checker for self-hosted use. 
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
